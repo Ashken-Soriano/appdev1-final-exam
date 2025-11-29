@@ -1,0 +1,1 @@
+//Fix folder name casing to match required structure
