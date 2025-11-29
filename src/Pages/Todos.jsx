@@ -13,9 +13,25 @@ const Todos = () => {
 
   return (
     <div className="todo-container">
-      <h2>Todo List</h2>
+
+      {/* ✅ HEADER FROM TEMPLATE */}
+      <div id="header">
+        <div className="flexrow-container">
+          <div className="standard-theme theme-selector" />
+          <div className="light-theme theme-selector" />
+          <div className="darker-theme theme-selector" />
+        </div>
+
+        <h1 id="title">
+          Just do it.
+          <div id="border" />
+        </h1>
+      </div>
+
+      {/* ✅ FORM + LIST */}
       <AddTodoForm />
       <TodoList />
+
     </div>
   );
 };

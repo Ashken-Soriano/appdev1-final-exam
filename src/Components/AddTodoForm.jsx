@@ -15,15 +15,21 @@ const AddTodoForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Enter todo"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <button type="submit">Add</button>
-    </form>
+    <div id="form">
+      <form onSubmit={handleSubmit}>
+        <input
+          className="todo-input"
+          type="text"
+          placeholder="Add a task."
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+        />
+
+        <button className="todo-btn" type="submit">
+          I Got This!
+        </button>
+      </form>
+    </div>
   );
 };
 

@@ -27,6 +27,20 @@ export const deleteTodo = createAsyncThunk('todos/deleteTodo', async (id) => {
   return id;
 });
 
+// ✅ TOGGLE todo (NEW)
+export const toggleTodo = createAsyncThunk(
+  'todos/toggleTodo',
+  async (id, { getState }) => {
+    const state = getState();
+    const todo = state.todos.items.find((t) => t.id === id);
+
+    const updatedTodo = { ...todo, completed: !todo.completed };
+
+    const response = await axios.put(`${API_URL}/${id}`, updatedTodo);
+    return response.data;
+  }
+);
+
 const todosSlice = createSlice({
   name: 'todos',
   initialState: {
@@ -58,6 +72,14 @@ const todosSlice = createSlice({
 
       // ✅ UPDATE
       .addCase(updateTodo.fulfilled, (state, action) => {
+        const index = state.items.findIndex((t) => t.id === action.payload.id);
+        if (index !== -1) {
+          state.items[index] = action.payload;
+        }
+      })
+
+      // ✅ TOGGLE (NEW)
+      .addCase(toggleTodo.fulfilled, (state, action) => {
         const index = state.items.findIndex((t) => t.id === action.payload.id);
         if (index !== -1) {
           state.items[index] = action.payload;

@@ -1,12 +1,12 @@
 import React from 'react';
 import { useDispatch } from 'react-redux';
-import { deleteTodo, updateTodo } from '../features/todosSlice';
+import { deleteTodo, toggleTodo } from '../features/todosSlice';
 
 const TodoItem = ({ todo }) => {
   const dispatch = useDispatch();
 
   const handleToggle = () => {
-    dispatch(updateTodo({ ...todo, completed: !todo.completed }));
+    dispatch(toggleTodo(todo.id));
   };
 
   const handleDelete = () => {
@@ -14,18 +14,19 @@ const TodoItem = ({ todo }) => {
   };
 
   return (
-    <li>
-      <span
-        style={{
-          textDecoration: todo.completed ? 'line-through' : 'none',
-          cursor: 'pointer',
-        }}
-        onClick={handleToggle}
-      >
+    <div className="todo">
+      <li className={todo.completed ? "completed" : ""}>
         {todo.title}
-      </span>
-      <button onClick={handleDelete}>Delete</button>
-    </li>
+      </li>
+
+      <button className="delete-btn" onClick={handleDelete}>
+        <i className="fas fa-trash"></i>
+      </button>
+
+      <button className="check-btn" onClick={handleToggle}>
+        <i className="fas fa-check"></i>
+      </button>
+    </div>
   );
 };
 

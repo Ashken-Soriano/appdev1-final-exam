@@ -6,11 +6,13 @@ const TodoList = () => {
   const todos = useSelector((state) => state.todos.items);
 
   return (
-    <ul>
-      {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} />
-      ))}
-    </ul>
+    <div id="myUnOrdList">
+      <ul className="todo-list">
+        {todos.map((todo) => (
+          <TodoItem key={todo.id} todo={todo} />
+        ))}
+      </ul>
+    </div>
   );
 };
 
